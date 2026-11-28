@@ -39,18 +39,18 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
 #scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
 #scratch.gone{opacity:0;pointer-events:none}
 .for{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:#555}
-.for b{font:600 26px/1 Caveat,cursive;color:var(--cardink)}
+.for b{font:800 18px/1.2 Inter,sans-serif;color:var(--cardink)}
 .stub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 8px;text-align:center}
 .stub .n{font:400 44px/1 Anton,sans-serif;color:var(--red)}
 .stub small{font-size:13px;font-weight:600;color:#666;line-height:1.3}
 .stamp{position:absolute;right:132px;bottom:-30px;width:104px;height:104px;transform:rotate(14deg);opacity:0;transition:opacity .4s,transform .4s}
 .stamp.on{opacity:.92;transform:rotate(-10deg) scale(1)}
-.hint{text-align:center;font-weight:600;margin:12px 0 0;min-height:1.6em}
+.hint{text-align:center;font-weight:600;font-size:18px;margin:12px 0 0;min-height:1.6em}
 .btn{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .btn[hidden]{display:none}
-.poem{width:min(560px,100%);background:rgba(0,0,0,.18);border-radius:16px;padding:20px 22px;font:600 clamp(21px,5vw,25px)/1.35 Caveat,cursive;animation:up .8s ease both}
-.poem p{margin:0 0 14px}.poem.first{animation:none}.poem .greet{color:var(--gold);font-size:1.15em}.poem .sign{margin:0;color:var(--gold);text-align:right;font-size:1.15em}
+.poem{width:min(560px,100%);background:rgba(0,0,0,.22);border-radius:16px;padding:22px 22px;font:500 clamp(19px,4.6vw,21px)/1.6 Inter,system-ui,sans-serif;animation:up .8s ease both}
+.poem p{margin:0 0 14px}.poem.first{animation:none}.poem .greet{color:var(--gold);font-weight:800}.poem .sign{margin:0;color:var(--gold);font-weight:800}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 @media(max-width:600px){
@@ -66,11 +66,6 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
 <body>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <main>
-  <div class="intro">
-    <p class="hand">Van de Sint, voor</p>
-    <h1>Opa &amp; Oma</h1>
-  </div>
-
   <section class="poem first">
     <p class="greet">Lieve opa en oma,</p>
     <p>De Sint zat eens te denken over dit afgelopen jaar,<br>
@@ -177,7 +172,7 @@ function check(){
 }
 function finish(){
   if(done)return;done=true;cv.classList.add('gone');stamp.classList.add('on');
-  hint.textContent='Veel plezier in de ArenA! 🎉';again.hidden=false;poem.hidden=false;confetti();setTimeout(()=>poem.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}),500);
+  hint.textContent='';again.hidden=false;poem.hidden=false;confetti();setTimeout(()=>poem.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}),500);
 }
 cv.addEventListener('pointerdown',e=>{if(done)return;drawing=true;last=null;cv.setPointerCapture(e.pointerId);scratch(pos(e))});
 cv.addEventListener('pointermove',e=>{if(drawing)scratch(pos(e))});
