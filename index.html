@@ -50,7 +50,7 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .btn[hidden]{display:none}
 .poem{width:min(560px,100%);background:rgba(0,0,0,.18);border-radius:16px;padding:20px 22px;font:600 clamp(21px,5vw,25px)/1.35 Caveat,cursive;animation:up .8s ease both}
-.poem p{margin:0 0 12px}.poem .sign{margin:0;color:var(--gold);text-align:right;font-size:1.15em}
+.poem p{margin:0 0 14px}.poem.first{animation:none}.poem .greet{color:var(--gold);font-size:1.15em}.poem .sign{margin:0;color:var(--gold);text-align:right;font-size:1.15em}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 @media(max-width:600px){
@@ -70,6 +70,36 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
     <p class="hand">Van de Sint, voor</p>
     <h1>Opa &amp; Oma</h1>
   </div>
+
+  <section class="poem first">
+    <p class="greet">Lieve opa en oma,</p>
+    <p>De Sint zat eens te denken over dit afgelopen jaar,<br>
+    Want voor twee zulke toppers staat hij altijd klaar.<br>
+    Jullie houden van reizen en ontdekken graag de wereld om je heen,<br>
+    Al was op pad gaan dit jaar even niet zo vanzelfsprekend als voorheen.</p>
+    <p>Oma moest het een tijdje iets rustiger aan gaan doen,<br>
+    Met twee splinternieuwe heupen was er even geen verre reis te doen.<br>
+    Gelukkig gaat het wandelen nu weer steeds meer zoals het hoort,<br>
+    En is de echte reislust weer helemaal aan boord.</p>
+    <p>Opa zat intussen ook geen enkel moment stil,<br>
+    Hij staat voor iedereen klaar met hamer en boor, precies zoals je wil.<br>
+    En tussen al het klussen door rent hij ook nog vrolijk rond,<br>
+    Van een rondje door de buurt tot de Dam tot Damloop, helemaal gezond!</p>
+    <p>En daarnaast zijn jullie ook nog eens de liefste opa en oma van het land,<br>
+    Met al dat oppassen op de kleinkinderen gaan jullie altijd hand in hand.<br>
+    Jullie plannen voor de toekomst zijn weer groots en heel erg fijn,<br>
+    Eind december vijfeneenhalve week naar Patagonië, wat zal dat prachtig zijn!</p>
+    <p>En als jullie daarvan terug zijn, dan komt de volgende pret,<br>
+    In februari met zijn allen op wintersport, de ski's zijn alvast klaargezet.<br>
+    Omdat jullie zo hard werken, klussen, zorgen en zo fanatiek zijn,<br>
+    Vond Sinterklaas een kleinigheidje voor jullie wel heel fijn.</p>
+    <p>Jullie hebben het verdiend, maar wat het is, dat zeg ik niet,<br>
+    Dat blijft nog even geheim, zo vinden Sint en Piet.<br>
+    Het past niet in een doosje, niet in papier of in een zak,<br>
+    Want de Sint ging dit jaar digitaal, dat is voor hem een nieuw vak!</p>
+    <p>Kijk maar eens hieronder, daar ligt iets voor jullie klaar,<br>
+    Kras het grijze vlak weg met je vinger… dan wordt het eindelijk waar!</p>
+  </section>
 
   <div class="ticket" role="group" aria-label="Toegangskaart">
     <div class="main">
@@ -147,7 +177,7 @@ function check(){
 }
 function finish(){
   if(done)return;done=true;cv.classList.add('gone');stamp.classList.add('on');
-  hint.textContent='Veel plezier in de ArenA! 🎉';again.hidden=false;poem.hidden=false;confetti();
+  hint.textContent='Veel plezier in de ArenA! 🎉';again.hidden=false;poem.hidden=false;confetti();setTimeout(()=>poem.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}),500);
 }
 cv.addEventListener('pointerdown',e=>{if(done)return;drawing=true;last=null;cv.setPointerCapture(e.pointerId);scratch(pos(e))});
 cv.addEventListener('pointermove',e=>{if(drawing)scratch(pos(e))});
