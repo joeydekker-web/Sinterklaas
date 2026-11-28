@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verrassing voor opa & oma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, feestelijk, een cadeau van de Sint
+   IDEA: een echt stadionticket met kraslaag
+   PICTURE: het ticket zelf, groot, met stempel van de Sint
+   COLOUR and TYPE: clubrood veld, wit ticket, goud accent; Anton + Inter + Caveat
+   LAYOUT: één object gecentreerd op rood, kras-instructie eronder */
+:root{color-scheme:light dark;--bg:light-dark(#c8102e,#7a0a1c);--ink:#fff;--card:light-dark(#fff,#fbf7f2);--cardink:#1a1a1a;--gold:#e8b53a;--red:#c8102e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.14),transparent 45%),radial-gradient(circle at 85% 90%,rgba(0,0,0,.25),transparent 50%)}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(24px,5vw,56px) 16px;gap:22px}
+.intro{text-align:center;max-width:520px}
+.intro .hand{font:600 clamp(28px,7vw,40px)/1.05 Caveat,cursive;color:var(--gold);margin:0}
+.intro h1{font:400 clamp(32px,8vw,52px)/1.05 Anton,Impact,sans-serif;margin:6px 0 0;text-wrap:balance;letter-spacing:.5px}
+
+.ticket{position:relative;width:min(560px,100%);display:grid;grid-template-columns:minmax(0,1fr) 120px;background:var(--card);color:var(--cardink);
+  border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.35),0 2px 0 rgba(255,255,255,.4) inset;transform:rotate(-1.5deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;right:108px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.ticket::before{top:-12px}.ticket::after{bottom:-12px}
+.main{padding:22px 22px 20px;border-right:3px dashed #d9d2c8}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--red)}
+.top span:last-child{color:#777;font-weight:600}
+.reveal{position:relative;margin:14px 0 12px;border-radius:12px;overflow:hidden;background:#fff4f5;min-height:168px}
+.prize{padding:16px 16px 14px;text-align:center}
+.prize .match{font:400 clamp(30px,8vw,46px)/1 Anton,Impact,sans-serif;color:var(--red);margin:0;text-wrap:balance}
+.prize .vs{display:block;font:600 15px/1.4 Inter,sans-serif;color:#555;margin:4px 0}
+.prize .when{font-weight:800;font-size:17px;margin:10px 0 0;white-space:nowrap}
+.prize .where{font-size:15px;color:#555;margin:0}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
+#scratch.gone{opacity:0;pointer-events:none}
+.for{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:#555}
+.for b{font:600 26px/1 Caveat,cursive;color:var(--cardink)}
+.stub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 8px;text-align:center}
+.stub .n{font:400 44px/1 Anton,sans-serif;color:var(--red)}
+.stub small{font-size:13px;font-weight:600;color:#666;line-height:1.3}
+.stamp{position:absolute;right:132px;bottom:-30px;width:104px;height:104px;transform:rotate(14deg);opacity:0;transition:opacity .4s,transform .4s}
+.stamp.on{opacity:.92;transform:rotate(-10deg) scale(1)}
+.hint{text-align:center;font-weight:600;margin:12px 0 0;min-height:1.6em}
+.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn[hidden]{display:none}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media(max-width:600px){
+  .ticket{grid-template-columns:minmax(0,1fr) 86px}
+  .ticket::before,.ticket::after{right:74px}
+  .stub .n{font-size:34px}
+  .main{padding:18px 14px 16px}
+  .stamp{right:96px;width:84px;height:84px}
+}
+@media(prefers-reduced-motion:reduce){.ticket{transform:none}.stamp,#scratch{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<main>
+  <div class="intro">
+    <p class="hand">Van de Sint, voor</p>
+    <h1>Opa &amp; Oma</h1>
+  </div>
+
+  <div class="ticket" role="group" aria-label="Toegangskaart">
+    <div class="main">
+      <div class="top"><span>Toegangsbewijs</span><span>Seizoen 2026/27</span></div>
+      <div class="reveal" id="reveal">
+        <div class="prize" id="prize" aria-live="polite">
+          <p class="match">Ajax<span class="vs">tegen</span>FC Utrecht</p>
+          <p class="when">Zondag 6 december · 14:30</p>
+          <p class="where">Johan Cruijff ArenA, Amsterdam</p>
+        </div>
+        <canvas id="scratch" aria-label="Kraslaag: kras met je vinger om de verrassing te zien"></canvas>
+      </div>
+      <div class="for"><span>Op naam van</span><b>Opa &amp; Oma</b></div>
+    </div>
+    <div class="stub">
+      <span class="n">2×</span>
+      <small>Toegang voor twee</small>
+    </div>
+    <svg class="stamp" id="stamp" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="c" d="M60 60 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0"/></defs>
+      <circle cx="60" cy="60" r="54" fill="none" stroke="#c8102e" stroke-width="4"/>
+      <circle cx="60" cy="60" r="30" fill="none" stroke="#c8102e" stroke-width="2"/>
+      <text font-family="Inter,sans-serif" font-weight="800" font-size="11" fill="#c8102e" letter-spacing="1.5">
+        <textPath href="#c">GOEDGEKEURD · DOOR DE SINT ·</textPath>
+      </text>
+      <path d="M48 72 L52 46 Q60 34 68 46 L72 72 Z" fill="#c8102e"/>
+      <path d="M58 52 h4 M60 50 v8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="46" y="70" width="28" height="5" rx="2" fill="#e8b53a"/>
+    </svg>
+  </div>
+
+  <p class="hint" id="hint">Kras het grijze vlak open met je vinger ✨</p>
+  <button class="btn" id="again" hidden>Nog een keer krassen</button>
+</main>
+
+<script>
+{
+const cv=document.getElementById('scratch'),ctx=cv.getContext('2d'),reveal=document.getElementById('reveal');
+const hint=document.getElementById('hint'),stamp=document.getElementById('stamp'),again=document.getElementById('again');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let done=false,drawing=false,last=null,moves=0,dpr=1;
+
+function paint(){
+  const r=reveal.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.globalCompositeOperation='source-over';
+  const g=ctx.createLinearGradient(0,0,r.width,r.height);
+  g.addColorStop(0,'#bfc3c7');g.addColorStop(.45,'#eef0f2');g.addColorStop(.55,'#d5d8db');g.addColorStop(1,'#a9adb2');
+  ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
+  ctx.fillStyle='rgba(255,255,255,.35)';
+  for(let i=0;i<160;i++){ctx.fillRect(Math.random()*r.width,Math.random()*r.height,1.5,1.5)}
+  ctx.fillStyle='#6b7075';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='400 30px Anton, Impact, sans-serif';ctx.fillText('KRAS HIER',r.width/2,r.height/2-10);
+  ctx.font='600 14px Inter, sans-serif';ctx.fillText('wat heeft de Sint voor jullie?',r.width/2,r.height/2+22);
+}
+function pos(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function scratch(p){
+  ctx.globalCompositeOperation='destination-out';ctx.lineWidth=40;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo((last||p).x,(last||p).y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;
+  if(++moves%12===0)check();
+}
+function check(){
+  const d=ctx.getImageData(0,0,cv.width,cv.height).data;let clear=0,n=0;
+  for(let i=3;i<d.length;i+=64){n++;if(d[i]===0)clear++}
+  if(clear/n>.5)finish();
+}
+function finish(){
+  if(done)return;done=true;cv.classList.add('gone');stamp.classList.add('on');
+  hint.textContent='Veel plezier in de ArenA! 🎉';again.hidden=false;confetti();
+}
+cv.addEventListener('pointerdown',e=>{if(done)return;drawing=true;last=null;cv.setPointerCapture(e.pointerId);scratch(pos(e))});
+cv.addEventListener('pointermove',e=>{if(drawing)scratch(pos(e))});
+const stop=()=>{drawing=false;last=null;if(!done)check()};
+cv.addEventListener('pointerup',stop);cv.addEventListener('pointercancel',stop);
+again.addEventListener('click',()=>{done=false;moves=0;cv.classList.remove('gone');stamp.classList.remove('on');again.hidden=true;hint.textContent='Kras het grijze vlak open met je vinger ✨';paint()});
+const ro=new ResizeObserver(()=>{if(!done)paint()});ro.observe(reveal);
+if(document.fonts)document.fonts.ready.then(()=>{if(!done)paint()});
+
+const fc=document.getElementById('confetti'),fx=fc.getContext('2d');
+function confetti(){
+  if(reduce)return;
+  const W=fc.width=innerWidth,H=fc.height=innerHeight,cols=['#c8102e','#ffffff','#e8b53a','#ffffff','#c8102e'];
+  const ps=Array.from({length:160},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*16-6,
+    s:6+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let t=0;
+  (function step(){
+    fx.clearRect(0,0,W,H);
+    for(const p of ps){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      fx.save();fx.translate(p.x,p.y);fx.rotate(p.r);fx.fillStyle=p.c;fx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);fx.restore()}
+    if(++t<220)requestAnimationFrame(step);else fx.clearRect(0,0,W,H);
+  })();
+}
+}
+</script>
+</body>
+</html>
